@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181421">
+  <title>Los Santos Exchange | Property market</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/ethers@6.17.0/dist/ethers.umd.min.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap top">
+    <a class="brand" href="#top" aria-label="Los Santos Exchange home"><b>LS<span>✦</span></b> EXCHANGE</a>
+    <nav aria-label="Main"><a href="#market">City stock</a><a href="#resale">Player listings</a><a href="#portfolio">Portfolio</a></nav>
+    <div class="wallet"><span id="network" class="badge">Offline</span><button id="connect">Connect wallet</button></div>
+  </div>
+</header>
+<main id="top" class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy"><p class="kicker">Los Santos / Property exchange</p>
+      <h1 id="title">The city<br>is <em>yours.</em></h1>
+      <p>Collect LSCOIN, buy a deed, and put your corner of Los Santos on the market.</p>
+      <a class="hero-link" href="#market">Browse properties <span aria-hidden="true">↘</span></a>
+    </div>
+    <svg class="skyline" viewBox="0 0 640 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="dusk" x2=".1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#392450"/><stop offset=".52" stop-color="#a24f86"/><stop offset="1" stop-color="#ff9475"/></linearGradient>
+        <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffdc9d"/><stop offset="1" stop-color="#ff7e77"/></linearGradient>
+        <pattern id="glass" width="13" height="12" patternUnits="userSpaceOnUse"><path d="M3 2h5v3H3z" fill="#e48291" opacity=".64"/></pattern>
+        <g id="towers"><path d="M0 240v-36h42v-18h32v38h21v-74h18v-13h23v13h13v71h14v-44h25v-57h14v-20h8V77h3v23h14v20h16v91h18v-62h9v-17h27v17h9v49h14v-92h14V92h8V71h4v21h13v14h14v98h15v-60h43v60h17v-83h10v-13h18v13h9v93h19v-55h43v68h19v-41h51v31h37v-11h48v51H0z"/></g>
+        <g id="palm" fill="currentColor"><path d="M-5 4Q8-42 1-124l5-2Q21-54 10 4z"/><path d="M4-123q-36-45-75-17 39-12 69 27-48-24-74 13 34-22 75-6-41 1-49 38 18-28 56-33-18 15-12 42 4-28 20-42 23 8 35 37 2-35-26-48 41 1 64 32-13-43-58-44 39-16 67 1-28-34-68-13 16-24 39-28-35-4-55 26-4-28-33-36 23 17 25 47z"/></g>
+      </defs>
+      <rect width="640" height="330" fill="url(#dusk)"/><circle class="sun" cx="382" cy="121" r="71" fill="url(#sun)"/>
+      <path d="M0 174l83-45 78 30 101-44 38 17 72 41 100-32 62-30 106 35v105H0z" fill="#705177"/>
+      <use href="#towers" fill="#322740"/><use href="#towers" fill="url(#glass)"/>
+      <path d="M0 259q200-27 316-11t324-18v100H0z" fill="#241c30"/>
+      <path d="M318 245L541 330H42z" fill="#75506c"/><path d="M319 249L227 330m99-80 112 80" stroke="#ffac86" stroke-width="2"/>
+      <path d="M0 260q160-9 300-12m75-2 265-20" stroke="#d99199" stroke-width="2"/>
+      <use href="#palm" transform="translate(84 290) scale(.94)" color="#21192c"/>
+      <use href="#palm" transform="translate(572 282) scale(1.39)" color="#171321"/>
+      <use href="#palm" transform="translate(513 249) scale(.57)" color="#302237"/>
+    </svg>
+  </section>
+  <section class="account" aria-label="Wallet and daily faucet">
+    <div><p class="kicker">Your wallet</p><p class="amount"><span id="balance">—</span> <small>LSCOIN</small></p><span class="address" id="address">Wallet disconnected</span></div>
+    <div class="faucet"><div><p class="kicker">Daily faucet</p><strong>1,000 LSCOIN</strong><p id="clock">Connect to check eligibility</p></div><button id="claim" disabled>Claim coins <span aria-hidden="true">✦</span></button></div>
+  </section>
+  <p role="status" id="notice">Browsing the original eight deeds. Connect for live ownership and prices.</p>
+  <section id="market"><div class="section-title"><h2>City inventory</h2><span id="marketCount"></span></div><div id="marketGrid" class="grid"></div></section>
+  <section id="resale"><div class="section-title"><h2>Player listings</h2><span id="resaleCount"></span></div><div id="resaleGrid" class="grid"></div></section>
+  <section id="portfolio"><div class="section-title"><h2>My portfolio</h2><span id="portfolioCount"></span></div><div id="portfolioGrid" class="grid"></div></section>
+</main>
+<footer class="wrap"><span>LOS SANTOS EXCHANGE</span><span>MG3012 · Ethereum Sepolia</span></footer>
+<dialog id="actionDialog"><form id="actionForm">
+  <p class="kicker" id="dialogLot"></p><h2 id="dialogTitle"></h2><p id="dialogNote"></p>
+  <label id="fieldLabel" for="entry"></label><input id="entry" autocomplete="off" spellcheck="false">
+  <p id="formError" role="alert"></p>
+  <div class="dialog-actions"><button type="button" class="quiet" id="dismiss">Back</button><button id="confirm">Confirm</button></div>
+</form></dialog>
+<div id="toasts" aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>
